@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "google_workspace": {
+      "command": "uvx",
+      "args": ["workspace-mcp"],
+      "env": {
+        "GOOGLE_OAUTH_CLIENT_ID": "your-client-id-here",
+        "GOOGLE_OAUTH_CLIENT_SECRET": "your-client-secret-here",
+        "OAUTHLIB_INSECURE_TRANSPORT": "1",
+        "USER_GOOGLE_EMAIL": "your.email@gmail.com"
+      }
+    }
+  }
+}

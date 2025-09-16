@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Official Template_ Software Requirements Specification (FRS).md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="software-requirements-specification-frs"><strong>Software Requirements Specification (FRS)</strong></h1>
+<hr>
+<h3 id="1-document-overview"><strong>1. Document Overview</strong></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Project Name:</strong></td>
+<td style="text-align:left"><em>[Insert Project Name from Project Charter]</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Document ID:</strong></td>
+<td style="text-align:left">FRS-[ProjectCode]-v1.0</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Document Owner:</strong></td>
+<td style="text-align:left"><em>[Name of PA/PM]</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Creation Date:</strong></td>
+<td style="text-align:left">**</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Status:</strong></td>
+<td style="text-align:left">Draft / In Review / Approved</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="2-introduction"><strong>2. Introduction</strong></h3>
+<h4 id="21-purpose"><strong>2.1 Purpose</strong></h4>
+<p>This document provides a detailed description of the functional and non-functional requirements for the <em>[Project Name]</em>. It is the single source of truth for the project team (Product, Engineering, QA) and stakeholders, defining the scope, features, and behavior of the system to be built.</p>
+<h4 id="22-scope"><strong>2.2 Scope</strong></h4>
+<p>The scope of this project is to deliver <em>[High-level summary of the project's goal]</em>. This document details the specific requirements that fall within this scope. For a full overview of the project's strategic goals and business case, refer to the <strong>Project Charter (BCD)</strong>.</p>
+<h4 id="23-references"><strong>2.3 References</strong></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Document Name</th>
+<th style="text-align:left">Link</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Project Charter (BCD)</strong></td>
+<td style="text-align:left"><em>[Link to Project Charter]</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Requirement Validation Report (RVR)</strong></td>
+<td style="text-align:left">**</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Requirement Documentation Template (RDT)</strong></td>
+<td style="text-align:left">**</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="3-overall-description"><strong>3. Overall Description</strong></h3>
+<h4 id="31-product-vision"><strong>3.1 Product Vision</strong></h4>
+<p>**</p>
+<h4 id="32-user-personas"><strong>3.2 User Personas</strong></h4>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Persona</th>
+<th style="text-align:left">Description</th>
+<th style="text-align:left">Key Goals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">****</td>
+<td style="text-align:left">**</td>
+<td style="text-align:left"><em>[List 1-3 key goals this user has]</em></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>[e.g., End Customer]</strong></td>
+<td style="text-align:left">**</td>
+<td style="text-align:left"><em>[List 1-3 key goals this user has]</em></td>
+</tr>
+</tbody>
+</table>
+<h4 id="33-assumptions-and-dependencies"><strong>3.3 Assumptions and Dependencies</strong></h4>
+<ul>
+<li><strong>Assumption 1:</strong> **</li>
+<li><strong>Dependency 1:</strong> **</li>
+</ul>
+<hr>
+<h3 id="4-functional-requirements-user-stories"><strong>4. Functional Requirements (User Stories)</strong></h3>
+<p>This section details the specific functionalities the system must perform, organized by feature or epic.</p>
+<h4 id="41-feature-eg-user-account-management"><strong>4.1 Feature: [e.g., User Account Management]</strong></h4>
+<p>User Story ID: US-001<br>
+User Story: As a new user, I want to create an account using my email and a password so that I can access the platform's features.<br>
+Acceptance Criteria:</p>
+<ol>
+<li>Given a user is on the registration page, when they enter a valid email and a password that meets complexity rules, then the system creates a new user account.</li>
+<li>Given a user tries to register with an email that already exists, then the system displays an error message &quot;This email is already registered.&quot;</li>
+<li>Given a user registers successfully, then the system sends a verification email to their registered address.<br>
+Supporting Designs: **<br>
+Notes: Password complexity rules are defined in the Security NFRs section.</li>
+</ol>
+<p>User Story ID: US-002<br>
+User Story: As a registered user, I want to reset my password so that I can regain access to my account if I forget my password.<br>
+Acceptance Criteria:</p>
+<ol>
+<li>...<br>
+Supporting Designs: **</li>
+</ol>
+<h4 id="42-feature"><strong>4.2 Feature:</strong></h4>
+<p>...</p>
+<hr>
+<h3 id="5-non-functional-requirements-nfrs"><strong>5. Non-Functional Requirements (NFRs)</strong></h3>
+<p>This section defines the quality attributes and constraints of the system.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Category</th>
+<th style="text-align:left">NFR ID</th>
+<th style="text-align:left">Requirement Description</th>
+<th style="text-align:left">Acceptance Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Performance</strong></td>
+<td style="text-align:left">PERF-01</td>
+<td style="text-align:left"><strong>Page Load Speed:</strong> All primary user-facing pages must load completely within 2 seconds.</td>
+<td style="text-align:left">Measured using standard web performance tools on a standard broadband connection.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Security</strong></td>
+<td style="text-align:left">SEC-01</td>
+<td style="text-align:left"><strong>Data Encryption:</strong> All sensitive user data (e.g., passwords, personal information) must be encrypted using AES-256 at rest.</td>
+<td style="text-align:left">Confirmed via code review and database audit.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Usability</strong></td>
+<td style="text-align:left">USE-01</td>
+<td style="text-align:left"><strong>Browser Compatibility:</strong> The application must be fully functional on the latest versions of Chrome, Firefox, and Safari.</td>
+<td style="text-align:left">Confirmed via cross-browser testing.</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Reliability</strong></td>
+<td style="text-align:left">REL-01</td>
+<td style="text-align:left"><strong>System Uptime:</strong> The system must maintain an uptime of 99.9%.</td>
+<td style="text-align:left">Measured via production monitoring tools.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="6-out-of-scope"><strong>6. Out of Scope</strong></h3>
+<p>To ensure clarity and focus, the following features and functionalities are explicitly <strong>out of scope</strong> for this project/release:</p>
+<ul>
+<li><em>e.g., Integration with third-party CRM systems.</em></li>
+<li><em>e.g., Mobile application development (this project is web-only).</em></li>
+<li><em>e.g., Advanced analytics dashboard for administrators.</em></li>
+</ul>
+<hr>
+<h3 id="7-approval"><strong>7. Approval</strong></h3>
+<p>The undersigned stakeholders have reviewed this Software Requirements Specification and approve it as the official baseline for the project.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Name</th>
+<th style="text-align:left">Role</th>
+<th style="text-align:left">Signature</th>
+<th style="text-align:left">Date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><strong>Lead Product Manager</strong></td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><strong>Engineering Manager</strong></td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"><strong>Managing Director</strong></td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3 id="8-revision-history"><strong>8. Revision History</strong></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Version</th>
+<th style="text-align:left">Date</th>
+<th style="text-align:left">Author</th>
+<th style="text-align:left">Changes Made</th>
+<th style="text-align:left">Approver</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">1.0</td>
+<td style="text-align:left"></td>
+<td style="text-align:left"><em>[Name of PA/PM]</em></td>
+<td style="text-align:left">Initial Draft</td>
+<td style="text-align:left"></td>
+</tr>
+<tr>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+<td style="text-align:left"></td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

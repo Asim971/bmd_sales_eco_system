@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "google_workspace_dev": {
+      "command": "E:/Asim's Scaffold/product/AES_Proect_manage/.venv/Scripts/uvx.exe",
+      "args": ["workspace-mcp", "--tool-tier", "core"],
+      "env": {
+        "GOOGLE_OAUTH_CLIENT_ID": "your-client-id-here",
+        "GOOGLE_OAUTH_CLIENT_SECRET": "your-client-secret-here",
+        "OAUTHLIB_INSECURE_TRANSPORT": "1",
+        "USER_GOOGLE_EMAIL": "your.email@gmail.com"
+      }
+    }
+  }
+}
